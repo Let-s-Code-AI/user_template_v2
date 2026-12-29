@@ -61,6 +61,16 @@ więc kroki 1 i 3 pomijasz.
 5. Sprawdź efekt: `terraform output`, `az resource list -g $TF_VAR_resource_group_name -o table`.
 6. Na koniec ćwiczenia posprzątaj: `terraform destroy` (też zatwierdzasz sam).
 
+### Sprawdź plan przed `apply`
+
+```bash
+terraform plan -out=tfplan
+terraform show -json tfplan | python3 scripts/plan_check.py -
+```
+
+Skrypt wyłapuje z planu zakazane usługi, zły region, zły rozmiar VM, więcej niż 1 VM i zmiany grupy zasobów.
+Nie zastępuje polityk Azure ani przejrzenia planu.
+
 ## 5. Zasady demo — czego nie da się przeskoczyć
 
 - Twoja grupa zasobów **już istnieje** — nie twórz jej, tylko odwołuj się do niej (`data`, nie `resource`).
