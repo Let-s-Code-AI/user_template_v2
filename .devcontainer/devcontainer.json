@@ -11,7 +11,8 @@
     },
     "ghcr.io/devcontainers/features/azure-cli:1": {},
     "ghcr.io/devcontainers/features/python:1": { "version": "3.11" },
-    "ghcr.io/devcontainers/features/github-cli:1": {}
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1": {}
   },
 
   // Poświadczenia NIE są w repo. Każdy kursant wpisuje je jako Codespaces secrets
@@ -33,20 +34,11 @@
         "hashicorp.terraform",
         "ms-python.python",
         "charliermarsh.ruff",
-        "GitHub.copilot",
-        "GitHub.copilot-chat",
+        "anthropic.claude-code",
         "redhat.vscode-yaml"
       ],
       "settings": {
         "terraform.experimentalFeatures.validateOnSave": true,
-        // Copilot Agent: polecenia tylko do odczytu bez pytania, apply/destroy zawsze za zgodą.
-        // (false = wymagaj potwierdzenia; twarde blokady są w .github/hooks/guard-terraform.sh)
-        "chat.tools.terminal.autoApprove": {
-          "/^terraform (init|fmt|validate|plan|show|output)\\b/": true,
-          "/^terraform state (list|show)\\b/": true,
-          "/^az\\s+\\S+.*\\s(list|show)\\b/": true,
-          "/^terraform (apply|destroy)\\b/": false
-        },
         "[terraform]": {
           "editor.defaultFormatter": "hashicorp.terraform",
           "editor.formatOnSave": true
