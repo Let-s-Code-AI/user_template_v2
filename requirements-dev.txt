@@ -1,0 +1,3 @@
+# Zależności testów skryptów Pythona (job `pytest` w CI).
+pytest
+pytest-cov
