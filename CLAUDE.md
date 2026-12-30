@@ -54,7 +54,8 @@ terraform plan
 python3 scripts/check.py              # ruff + terraform fmt/validate (--fix naprawia formatowanie)
 ```
 
-Testów nie ma. Weryfikacją jest `fmt` + `validate` + `plan`.
+Testy Pythona (`pytest`, katalog `test/`) dotyczą tylko skryptów `scripts/check.py` i `scripts/plan_check.py`,
+a CI uruchamia je w jobie `pytest`. Kod Terraform weryfikują `fmt` + `validate` + `plan`.
 
 ## Architektura
 
