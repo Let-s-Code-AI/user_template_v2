@@ -43,6 +43,13 @@ Pracujemy według planu wielocommitowego. Najpierw przejrzyj repozytorium i zapr
 Każdy commit ma mieć jeden cel, dać się osobno zrecenzować i pozostawić projekt w działającym stanie.
 Commituj małe zmiany.
 
+Wiadomości commitów piszemy zgodnie z [Conventional Commits](https://www.conventionalcommits.org/): `typ(zakres): opis`,
+po angielsku, w trybie rozkazującym. Zakres jest opcjonalny.
+
+- Typy: `feat`, `fix`, `docs`, `refactor`, `test`, `ci`, `chore`.
+- Zmiana łamiąca zgodność: `!` po typie lub zakresie (`feat!: ...`) albo stopka `BREAKING CHANGE:`.
+- Przykłady: `feat(scripts): add plan_check.py`, `fix(cd): push terraform state to a branch instead of main`.
+
 ## Komendy
 
 ```bash
